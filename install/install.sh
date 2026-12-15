@@ -45,10 +45,13 @@ unzip -q -o "$TMP_DIR/repo.zip" -d "$TMP_DIR"
 EXTRACTED_DIR="$TMP_DIR/$REPO-$BRANCH"
 
 if [ -d "$EXTRACTED_DIR" ]; then
-    # Move all files except script files, hidden files, or readme
+    # Exclude install folder and unwanted files before copying
+    rm -rf "$EXTRACTED_DIR/install" "$EXTRACTED_DIR/README.md" "$EXTRACTED_DIR/install.sh" 2>/dev/null
+
+    # Move remaining files into config directory
     cp -r $EXTRACTED_DIR/* "$OSCAM_PATH/" 2>/dev/null
     
-    # Clean up files you don't want in the config directory (optional safety)
+    # Clean up any leftover unwanted files in config directory
     rm -f "$OSCAM_PATH/README.md" "$OSCAM_PATH/install.sh" 2>/dev/null
 else
     echo "❌ Error: Failed to extract repository correctly."
